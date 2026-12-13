@@ -1,14 +1,14 @@
 CREATE TABLE akun (
   id_akun             BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,   
-  nomor_akun          VARCHAR(100) NOT NULL UNIQUE                 -- public account number (random, with check digit, made by the backend)
+  nomor_akun          VARCHAR(100) NOT NULL UNIQUE                 
                       CHECK (nomor_akun NOT LIKE '%[^0-9]%'),
   nama                VARCHAR(100) NOT NULL,
   email               VARCHAR(254) NOT NULL UNIQUE,
-  password_hash       VARCHAR(255) NOT NULL, -- ini nyimpen hashnya bukan passwordnya langsung
-  pin_hash            VARCHAR(255) NULL,     -- sama kayak password
+  password_hash       VARCHAR(255) NOT NULL, 
+  pin_hash            VARCHAR(255) NULL,     
   role                VARCHAR(10) NOT NULL CHECK (role IN ('ADMIN','MAHASISWA','TOKO')),
   dibuat_pada         DATETIMEOFFSET(3) NOT NULL DEFAULT SYSDATETIMEOFFSET(),
-  profile_picture     VARCHAR(255) -- ini store pathnya
+  profile_picture     VARCHAR(255) a
 );
 
 CREATE TABLE dompet (
@@ -25,7 +25,7 @@ CREATE TABLE transaksi (
   id_penerima      BIGINT NOT NULL REFERENCES akun(id_akun),
   dibuat_oleh      BIGINT NOT NULL REFERENCES akun(id_akun),
   jumlah           DECIMAL(20,2) NOT NULL CHECK (jumlah > 0),
-  idempotency_key  VARCHAR(100) COLLATE Latin1_General_100_BIN2 NOT NULL, -- BIN2 = case-sensitive
+  idempotency_key  VARCHAR(100) COLLATE Latin1_General_100_BIN2 NOT NULL, 
   request_hash     VARCHAR(64) NOT NULL,
   status           VARCHAR(10) NOT NULL DEFAULT 'SUCCESS' CHECK (status IN ('SUCCESS','FAILED')),
   catatan          VARCHAR(200) NULL,
@@ -50,7 +50,7 @@ CREATE TABLE kontak (
   CHECK (id_pemilik <> id_kontak_user)
 );
 
--- Idempotency guarantee
+
 CREATE UNIQUE INDEX uq_tx_idem ON transaksi (dibuat_oleh, idempotency_key);
 
 CREATE INDEX idx_tx_sender   ON transaksi (id_pengirim, waktu_transaksi DESC);
