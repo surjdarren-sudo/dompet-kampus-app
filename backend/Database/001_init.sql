@@ -8,7 +8,7 @@ CREATE TABLE akun (
   pin_hash            VARCHAR(255) NULL,     
   role                VARCHAR(10) NOT NULL CHECK (role IN ('ADMIN','MAHASISWA','TOKO')),
   dibuat_pada         DATETIMEOFFSET(3) NOT NULL DEFAULT SYSDATETIMEOFFSET(),
-  profile_picture     VARCHAR(255) a
+  profile_picture     VARCHAR(255) 
 );
 
 CREATE TABLE dompet (
